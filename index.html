@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#137c58">
+<title>DIETA SMART – Menu e ricette</title>
+<style>
+:root{--green:#16a34a;--green2:#22c55e;--teal:#0ea5a4;--sky:#38bdf8;--ink:#12312a;--muted:#647a72;--line:#dcefe4;--bg:#f2faf6;--card:#ffffff;--soft:#eaf7f0;--soft2:#e8f6fd;--warn:#fff7e6;--danger:#fff1ee;--shadow:0 18px 45px rgba(18,83,58,.10);--shadow2:0 8px 24px rgba(18,83,58,.08);--r:24px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 0% -10%,#d9f7e7 0,transparent 60%),radial-gradient(800px 500px at 110% 0%,#d8f1fd 0,transparent 55%),linear-gradient(180deg,#f7fcf9,var(--bg))}
+header{position:relative;overflow:hidden;color:#fff;padding:44px 18px 38px;background:linear-gradient(125deg,#0b6e4f 0%,#16a34a 45%,#0ea5a4 78%,#38bdf8 130%)}
+header:before,header:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14);pointer-events:none}
+header:before{width:340px;height:340px;right:-90px;top:-170px}
+header:after{width:210px;height:210px;right:170px;bottom:-150px;background:rgba(255,255,255,.10)}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+header .wrap{position:relative;z-index:1}
+h1{margin:0 0 10px;font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:1px;font-weight:900;text-shadow:0 3px 18px rgba(0,60,40,.25)}
+header p{margin:0;max-width:640px;color:#eafff3;font-size:clamp(15px,2.4vw,18px)}
+nav{position:sticky;top:10px;z-index:20;display:flex;gap:10px;overflow-x:auto;padding:16px 2px 18px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button,.btn{appearance:none;border:1px solid transparent;border-radius:999px;padding:14px 20px;min-height:52px;background:#fff;color:#0b6e4f;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow2);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+nav button{border-color:var(--line)}
+nav button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(18,83,58,.14)}
+nav button:active,.btn:active{transform:scale(.98)}
+nav button.active,.btn.primary{background:linear-gradient(135deg,var(--green),var(--teal));color:#fff;box-shadow:0 12px 26px rgba(22,163,74,.32)}
+.btn.secondary{background:linear-gradient(135deg,#fff,var(--soft2));color:#075985;border-color:#d7edf8}
+.btn.danger{background:var(--danger);color:#b42318;border-color:#ffd9d2}
+main{padding-bottom:48px}
+.panel{display:none}.panel.active{display:block;animation:fadeUp .35s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:var(--r);padding:26px;margin:0 0 20px;box-shadow:var(--shadow)}
+h2{margin:0 0 8px;font-size:clamp(21px,3.4vw,27px);line-height:1.2;letter-spacing:-.3px}
+h3{margin:0 0 8px;font-size:17px}
+.sub{margin:0 0 20px;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13px;font-weight:800;color:#33584c}
+input,select,textarea{width:100%;min-width:0;border:1.5px solid #d3e9dc;border-radius:16px;padding:15px 16px;background:#fcfffd;color:var(--ink);font:inherit;outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--green2);background:#fff;box-shadow:0 0 0 4px rgba(34,197,94,.16)}
+input[type=number]{font-size:19px;font-weight:800;color:#0b6e4f}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);vertical-align:middle;margin:0 9px 0 0}
+textarea{min-height:96px;resize:vertical}
+.grid label:has(input[type=checkbox]){display:flex;align-items:center;gap:2px;background:linear-gradient(135deg,#fff,var(--soft));border:1px solid var(--line);border-radius:16px;padding:15px 16px;font-weight:750;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.grid label:has(input[type=checkbox]):hover{transform:translateY(-1px);box-shadow:var(--shadow2)}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12px;color:var(--muted)}
+.tablewrap{overflow:auto}.small{font-size:13px;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--soft),var(--soft2));color:#0b6e4f;border:1px solid #d7efe1;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:900;letter-spacing:.2px;text-transform:uppercase}
+.notice{background:linear-gradient(135deg,var(--warn),#fffdf6);border:1px solid #f3e2b8;border-radius:18px;padding:15px 17px;font-size:13px;margin:16px 0 0;color:#7a5a16}
+.food-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px}
+.food{position:relative;border:1px solid #d9efe2;border-radius:18px;padding:16px 42px 16px 16px;background:linear-gradient(145deg,#ffffff,var(--soft));font-size:15px;font-weight:700;color:#1d4d3d;box-shadow:0 6px 18px rgba(18,83,58,.06);overflow-wrap:anywhere}
+.food:before{content:"🥗";display:block;font-size:22px;margin-bottom:7px}
+.food button{position:absolute;top:10px;right:10px;border:0;background:#ffe7e2;color:#b42318;border-radius:50%;width:30px;height:30px;cursor:pointer;font-weight:900;font-size:16px;line-height:1}
+.week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.day{border:1px solid var(--line);border-radius:22px;padding:20px;background:#fff;box-shadow:var(--shadow2)}
+.day h3{display:flex;justify-content:space-between;align-items:center;gap:10px;text-transform:capitalize;color:#0b6e4f;padding-bottom:12px;border-bottom:2px solid var(--soft)}
+.meal{border-top:1px solid #edf5f0;padding:14px 0}.meal:first-of-type{border-top:0}
+.meal strong{display:block;font-size:12px;color:#0ea5a4;text-transform:uppercase;letter-spacing:.8px}
+.meal p{margin:5px 0;color:var(--muted);font-size:14px}
+.meal p:nth-of-type(1){color:var(--ink);font-size:16px;font-weight:850}
+.meal button{margin-top:9px;border:1px solid #cdeeda;background:linear-gradient(135deg,var(--soft),var(--soft2));color:#0b6e4f;padding:10px 15px;min-height:44px;border-radius:999px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:transform .15s}
+.meal button:hover{transform:translateY(-1px)}
+.recipe{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;background:linear-gradient(160deg,#fff,#f6fcf8);box-shadow:0 8px 22px rgba(18,83,58,.06)}
+.recipe:before{content:"🍽️";position:absolute;top:14px;right:18px;font-size:30px;opacity:.9}
+.recipe ul{margin:8px 0 12px;padding:0;list-style:none;display:grid;gap:7px}
+.recipe li{background:var(--soft);border-radius:12px;padding:9px 13px;font-weight:750;color:#1d4d3d}
+.recipe p{margin:7px 0}
+#shopping ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+#shopping li{background:linear-gradient(135deg,#fff,var(--soft2));border:1px solid #dbeffb;border-radius:14px;padding:12px 15px;font-weight:750}
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:18px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
+@media(max-width:700px){.wrap{padding:0 13px}header{padding:34px 4px 30px}.grid,.week{grid-template-columns:1fr}.card{padding:19px;border-radius:20px}nav{top:6px;padding:13px 1px 15px}nav button{padding:12px 16px;min-height:48px;font-size:14px}.actions .btn{flex:1 1 100%}.food-list{grid-template-columns:1fr}.hide-mobile{display:none}th,td{padding:8px 5px}}
+@media(min-width:701px) and (max-width:980px){.week{grid-template-columns:1fr 1fr}.food-list{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:#fff}header{background:#0b6e4f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.actions,.meal button,footer{display:none!important}.panel{display:none!important}#menu{display:block!important}.card,.day{box-shadow:none;break-inside:avoid}.week{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🥗 DIETA SMART</h1><p>Il tuo spazio smart per organizzare alimenti, grammature e menu settimanali</p></div></header>
+<div class="wrap">
+<nav>
+<button class="active" data-tab="dieta">1 · La dieta</button>
+<button data-tab="preferenze">2 · Preferenze</button>
+<button data-tab="menu">3 · Menu settimanale</button>
+<button data-tab="archivio">4 · Ricette e spesa</button>
+</nav>
+<main>
+<section id="dieta" class="panel active">
+<div class="card">
+<h2>Alimenti e grammature</h2><p class="sub">Inserisci la quantità per porzione e quante volte alla settimana l'alimento è previsto dal piano del professionista.</p>
+<div class="grid">
+<div class="field"><label for="foodName">Alimento</label><input id="foodName" placeholder="Es. pasta integrale"></div>
+<div class="field"><label for="foodCat">Categoria</label><select id="foodCat"><option>Carboidrati</option><option>Proteine</option><option>Verdure</option><option>Frutta</option><option>Latticini</option><option>Legumi</option><option>Grassi</option><option>Altro</option></select></div>
+<div class="field"><label for="foodQty">Quantità per porzione (g o unità)</label><input id="foodQty" type="number" min="0" step="1" placeholder="80"></div>
+<div class="field"><label for="foodUnit">Unità</label><select id="foodUnit"><option>g</option><option>ml</option><option>unità</option><option>cucchiaino</option><option>cucchiaio</option></select></div>
+<div class="field"><label for="foodFreq">Frequenza settimanale</label><input id="foodFreq" type="number" min="1" max="21" value="2"></div>
+<div class="field"><label for="foodMeal">Pasto preferito</label><select id="foodMeal"><option>Pranzo</option><option>Cena</option><option>Colazione</option><option>Spuntino mattina</option><option>Spuntino pomeriggio</option><option>Qualsiasi</option></select></div>
+</div>
+<div class="actions"><button class="btn primary" id="addFood">+ Aggiungi alimento</button><button class="btn secondary" id="cancelFoodEdit" hidden>Annulla modifica</button><button class="btn secondary" id="demo">Carica esempio</button></div>
+<div id="foodList" class="food-list"></div>
+<div class="notice">Le grammature e le frequenze devono provenire dal piano alimentare personalizzato. Il generatore non prescrive una dieta e non cambia autonomamente le dosi.</div>
+</div>
+<div class="card" id="substitutionCard">
+<h2>🔄 Sostituzioni alimentari</h2>
+<p class="sub">Registra le alternative consentite dal nutrizionista, con la quantità specifica per ciascuna sostituzione.</p>
+<div class="grid">
+<div class="field"><label for="subOriginal">Alimento previsto nel piano</label><select id="subOriginal"><option value="">Prima inserisci un alimento nella dieta</option></select></div>
+<div class="field"><label for="subAlternative">Alimento alternativo</label><input id="subAlternative" placeholder="Es. grissini"></div>
+<div class="field"><label for="subQty">Quantità alternativa</label><input id="subQty" type="number" min="0.1" step="0.1" placeholder="30"></div>
+<div class="field"><label for="subUnit">Unità</label><select id="subUnit"><option>g</option><option>ml</option><option>unità</option><option>cucchiaino</option><option>cucchiaio</option></select></div>
+<div class="field" style="grid-column:1/-1"><label for="subNote">Note / indicazioni (facoltative)</label><input id="subNote" placeholder="Es. alternativa prevista per colazione"></div>
+</div>
+<div class="actions"><button class="btn primary" id="addSubstitution">+ Aggiungi alternativa</button></div>
+<div id="substitutionList" class="food-list"></div>
+<div class="notice">Le quantità alternative devono essere indicate o approvate dal professionista. DIETA SMART non calcola equivalenze nutrizionali e non presume che alimenti diversi siano intercambiabili.</div>
+</div>
+<div class="card">
+<h2>Distribuzione dei pasti</h2><p class="sub">Seleziona i pasti da inserire nel calendario.</p>
+<div class="grid">
+<label><input type="checkbox" class="mealCheck" value="Colazione" checked> Colazione</label>
+<label><input type="checkbox" class="mealCheck" value="Spuntino mattina" checked> Spuntino mattina</label>
+<label><input type="checkbox" class="mealCheck" value="Pranzo" checked> Pranzo</label>
+<label><input type="checkbox" class="mealCheck" value="Spuntino pomeriggio" checked> Spuntino pomeriggio</label>
+<label><input type="checkbox" class="mealCheck" value="Cena" checked> Cena</label>
+</div>
+</div>
+</section>
+<section id="preferenze" class="panel">
+<div class="card">
+<h2>Preferenze e ingredienti complementari</h2><p class="sub">Questi ingredienti possono arricchire le preparazioni, ma non sostituiscono gli alimenti e le quantità prescritti.</p>
+<div class="field"><label for="extras">Ingredienti complementari consentiti</label><textarea id="extras">Olio extravergine d'oliva, limone, aceto, aglio, cipolla, basilico, prezzemolo, origano, rosmarino, spezie ed erbe aromatiche</textarea></div>
+<div class="field" style="margin-top:12px"><label for="avoid">Alimenti da evitare / allergie / intolleranze</label><textarea id="avoid" placeholder="Scrivi gli alimenti da escludere, separati da virgola"></textarea></div>
+<div class="field" style="margin-top:12px"><label for="notes">Indicazioni del nutrizionista</label><textarea id="notes" placeholder="Es. preferire cotture al forno; non associare..."></textarea></div>
+<div class="notice">Le allergie e le esclusioni vanno verificate sempre. Questa versione usa regole e modelli di ricetta: non è un sistema di diagnosi né un sostituto del controllo professionale.</div>
+<button class="btn primary" id="savePrefs">Salva preferenze</button>
+</div>
+</section>
+<section id="menu" class="panel">
+<div class="card">
+<h2>Il tuo menu da lunedì a domenica</h2><p class="sub">Genera una bozza settimanale usando gli alimenti inseriti e le loro frequenze.</p>
+<div class="actions"><button class="btn primary" id="generate">Genera menu settimanale</button><button class="btn secondary" id="print">Stampa / salva PDF</button></div>
+<div id="warnings"></div>
+</div>
+<div id="week" class="week"></div>
+</section>
+<section id="archivio" class="panel">
+<div class="card"><h2>Ricette del menu</h2><p class="sub">Dettaglio delle preparazioni generate. Le ricette sono proposte da verificare rispetto al piano individuale.</p><div id="recipeArchive"><p class="small">Genera prima un menu settimanale.</p></div></div>
+<div class="card" id="personalRecipesCard"><h2>Le mie ricette</h2><p class="sub">Aggiungi preparazioni personali con ingredienti, quantità e procedimento. Restano salvate su questo dispositivo e non modificano automaticamente la dieta o il menu.</p>
+<div class="field"><label for="customRecipeName">Nome della ricetta</label><input id="customRecipeName" type="text" placeholder="Es. Pasta con zucchine" maxlength="100"></div>
+<div class="field" style="margin-top:12px"><label for="customRecipeIngredients">Ingredienti e quantità (uno per riga)</label><textarea id="customRecipeIngredients" rows="4" placeholder="Pasta – 80 g&#10;Zucchine – 150 g&#10;Olio – 5 g"></textarea></div>
+<div class="field" style="margin-top:12px"><label for="customRecipeSteps">Procedimento (un passaggio per riga)</label><textarea id="customRecipeSteps" rows="4" placeholder="Lava e taglia le zucchine.&#10;Cuoci la pasta.&#10;Unisci gli ingredienti e servi."></textarea></div>
+<div class="actions"><button class="btn primary" id="saveCustomRecipe">+ Salva ricetta</button><button class="btn secondary" id="cancelCustomRecipe" hidden>Annulla modifica</button></div>
+<div id="customRecipeList" style="margin-top:16px"><p class="small">Non hai ancora aggiunto ricette personali.</p></div></div>
+<div class="card"><h2>Lista della spesa</h2><p class="sub">Riepilogo indicativo degli alimenti previsti nel menu.</p><div id="shopping"></div><p class="small">Le quantità vengono sommate per alimento e unità. Puoi modificare la quantità effettiva da acquistare senza cambiare le porzioni del piano.</p><div class="actions"><button class="btn secondary" id="copyShopping">Copia lista</button></div></div>
+<div class="card"><h2>Dati salvati</h2><p class="sub">Gli alimenti, le preferenze e il menu restano memorizzati su questo dispositivo tramite il browser.</p><button class="btn danger" id="reset">Cancella tutti i dati locali</button></div>
+</section>
+</main>
+<footer>DIETA SMART · Prototipo locale · I dati restano nel browser di questo dispositivo</footer>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const days=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
+const STORE={foods:'ds_foods',prefs:'ds_prefs',menu:'ds_menu',subs:'ds_substitutions',shopping:'ds_shopping_overrides',recipes:'ds_custom_recipes'};
+function read(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback;}catch(e){return fallback;}}
+let foods=read(STORE.foods,[]),prefs=read(STORE.prefs,{}),menu=read(STORE.menu,[]),substitutions=read(STORE.subs,[]),shoppingOverrides=read(STORE.shopping,{}),customRecipes=read(STORE.recipes,[]),editingFood=-1,editingRecipe=-1;
+const save=()=>{try{localStorage.setItem(STORE.foods,JSON.stringify(foods));localStorage.setItem(STORE.prefs,JSON.stringify(prefs));localStorage.setItem(STORE.menu,JSON.stringify(menu));localStorage.setItem(STORE.subs,JSON.stringify(substitutions));localStorage.setItem(STORE.shopping,JSON.stringify(shoppingOverrides));localStorage.setItem(STORE.recipes,JSON.stringify(customRecipes));return true;}catch(e){alert('Spazio di memoria insufficiente: esporta o libera spazio nel browser.');return false;}};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function invalidateMenu(){menu=[];shoppingOverrides={};$('#week').innerHTML='';$('#warnings').innerHTML='<div class="notice">La dieta è stata modificata. Genera nuovamente il menu per aggiornare ricette e lista della spesa.</div>';$('#recipeArchive').innerHTML='<p class="small">Genera un nuovo menu settimanale.</p>';renderShopping();}
+function renderFoods(){
+ $('#foodList').innerHTML=foods.length?foods.map((f,i)=>`<span class="food">${esc(f.name)} · ${Number(f.qty)} ${esc(f.unit)} · ${Number(f.freq)}×/sett. <small>(${esc(f.meal||'Qualsiasi')})</small><button aria-label="Rimuovi ${esc(f.name)}" onclick="removeFood(${i})">×</button><button aria-label="Modifica ${esc(f.name)}" title="Modifica" style="right:46px;background:#e5f3ff;color:#075985" onclick="editFood(${i})">✎</button></span>`).join(''):'<span class="small">Nessun alimento inserito.</span>';
+ const sel=$('#subOriginal'),previous=sel.value;
+ sel.innerHTML=foods.length?'<option value="">Seleziona alimento previsto</option>'+foods.map((f,i)=>`<option value="${i}">${esc(f.name)} – ${Number(f.qty)} ${esc(f.unit)}</option>`).join(''):'<option value="">Prima inserisci un alimento nella dieta</option>';
+ if(previous!==''&&foods[Number(previous)])sel.value=previous;
+ renderSubstitutions();
+}
+window.editFood=i=>{const f=foods[i];if(!f)return;editingFood=i;$('#foodName').value=f.name;$('#foodCat').value=f.cat;$('#foodQty').value=f.qty;$('#foodUnit').value=f.unit;$('#foodFreq').value=f.freq;$('#foodMeal').value=f.meal||'Qualsiasi';$('#addFood').textContent='Salva modifiche';$('#cancelFoodEdit').hidden=false;$('#foodName').focus();};
+function cancelFoodEdit(){editingFood=-1;$('#foodName').value='';$('#foodQty').value='';$('#addFood').textContent='+ Aggiungi alimento';$('#cancelFoodEdit').hidden=true;}
+$('#cancelFoodEdit').onclick=cancelFoodEdit;
+window.removeFood=i=>{const f=foods[i];if(!f)return;if(!confirm(`Eliminare ${f.name} dalla dieta?`))return;foods.splice(i,1);substitutions=substitutions.filter(x=>x.original.toLowerCase()!==f.name.toLowerCase());cancelFoodEdit();invalidateMenu();save();renderFoods();};
+function renderSubstitutions(){const el=$('#substitutionList');el.innerHTML=substitutions.length?substitutions.map((x,i)=>`<span class="food"><b>${esc(x.original)}</b> ${Number(x.originalQty)} ${esc(x.originalUnit)} → ${esc(x.name)} ${Number(x.qty)} ${esc(x.unit)}${x.note?' · '+esc(x.note):''}<button aria-label="Rimuovi alternativa" onclick="removeSubstitution(${i})">×</button></span>`).join(''):'<span class="small">Nessuna alternativa registrata.</span>';}
+window.removeSubstitution=i=>{substitutions.splice(i,1);save();renderSubstitutions();};
+$('#addSubstitution').onclick=()=>{const index=$('#subOriginal').value,name=$('#subAlternative').value.trim(),qty=Number($('#subQty').value);if(index===''||!foods[Number(index)]||!name||!Number.isFinite(qty)||qty<=0){alert('Seleziona l’alimento previsto e inserisci alternativa e quantità valide.');return;}const original=foods[Number(index)];substitutions.push({original:original.name,originalQty:original.qty,originalUnit:original.unit,name,qty,unit:$('#subUnit').value,note:$('#subNote').value.trim()});$('#subAlternative').value='';$('#subQty').value='';$('#subNote').value='';save();renderSubstitutions();};
+$('#addFood').onclick=()=>{
+ const name=$('#foodName').value.trim();
+ const qty=Number($('#foodQty').value);
+ const freq=Number($('#foodFreq').value);
+
+ if(!name||!Number.isFinite(qty)||qty<=0||
+    !Number.isFinite(freq)||freq<1||freq>21){
+  alert('Inserisci alimento, quantità maggiore di zero e frequenza da 1 a 21.');
+  return;
+ }
+
+ const f={
+  name,
+  cat:$('#foodCat').value,
+  qty,
+  unit:$('#foodUnit').value,
+  freq,
+  meal:$('#foodMeal').value
+ };
+
+ if(editingFood>=0){
+  const old=foods[editingFood];
+  foods[editingFood]=f;
+
+  substitutions=substitutions.map(x=>
+   x.original.toLowerCase()===old.name.toLowerCase()
+    ? {
+       ...x,
+       original:f.name,
+       originalQty:f.qty,
+       originalUnit:f.unit
+      }
+    : x
+  );
+ }else{
+  foods.push(f);
+ }
+
+ cancelFoodEdit();
+ invalidateMenu();
+ save();
+ renderFoods();
+};
+
+$('#demo').onclick=()=>{if(foods.length&&!confirm('Sostituire gli alimenti attuali con l’esempio?'))return;foods=[{name:'Pasta',cat:'Carboidrati',qty:80,unit:'g',freq:3,meal:'Pranzo'},{name:'Riso',cat:'Carboidrati',qty:80,unit:'g',freq:2,meal:'Pranzo'},{name:'Pollo',cat:'Proteine',qty:150,unit:'g',freq:2,meal:'Cena'},{name:'Pesce',cat:'Proteine',qty:180,unit:'g',freq:3,meal:'Cena'},{name:'Uova',cat:'Proteine',qty:2,unit:'unità',freq:2,meal:'Cena'},{name:'Zucchine',cat:'Verdure',qty:200,unit:'g',freq:4,meal:'Qualsiasi'},{name:'Pomodori',cat:'Verdure',qty:150,unit:'g',freq:3,meal:'Qualsiasi'},{name:'Patate',cat:'Carboidrati',qty:200,unit:'g',freq:1,meal:'Cena'}];substitutions=[];invalidateMenu();save();renderFoods();};
+function loadPrefs(){if(prefs.extras!==undefined)$('#extras').value=prefs.extras;if(prefs.avoid!==undefined)$('#avoid').value=prefs.avoid;if(prefs.notes!==undefined)$('#notes').value=prefs.notes;if(prefs.meals)$$('.mealCheck').forEach(c=>c.checked=prefs.meals.includes(c.value));}
+$('#savePrefs').onclick=()=>{prefs={extras:$('#extras').value,avoid:$('#avoid').value,notes:$('#notes').value,meals:$$('.mealCheck:checked').map(c=>c.value)};invalidateMenu();save();alert('Preferenze salvate su questo dispositivo.');};
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('active',x===b));$$('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));});
+function excluded(f){const terms=(prefs.avoid||'').toLowerCase().split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);return terms.some(t=>f.name.toLowerCase().includes(t));}
+
+function generateSchedule(selectedMeals){
+ const slots=days.map(()=>Object.fromEntries(selectedMeals.map(m=>[m,[]])));
+
+ foods.filter(f=>!excluded(f)).forEach((f,fi)=>{
+  const count=Math.max(1,Math.min(21,Math.round(Number(f.freq)||1)));
+
+  const allowed=(f.meal==='Qualsiasi'||!selectedMeals.includes(f.meal))
+    ? selectedMeals
+    : [f.meal];
+
+  if(!allowed.length)return;
+
+  for(let n=0;n<count;n++){
+
+   // Distribuisce le porzioni su giorni diversi della settimana
+   const dayIndex=(Math.floor(n*7/count)+fi)%7;
+
+   // Cerca il pasto meno carico
+   const lengths=allowed.map(m=>slots[dayIndex][m].length);
+   const minLength=Math.min(...lengths);
+
+   // In caso di parità alterna i pasti
+   const candidates=allowed.filter(
+    m=>slots[dayIndex][m].length===minLength
+   );
+
+   const meal=candidates[(fi+n)%candidates.length];
+
+   slots[dayIndex][meal].push({
+    name:f.name,
+    qty:Number(f.qty),
+    unit:f.unit,
+    category:f.cat
+   });
+  }
+ });
+
+ return slots;
+}
+function recipeFor(items,meal,day){
+ if(!items.length)return null;
+ const names=items.map(x=>x.name);
+ const lower=names.map(x=>x.toLowerCase());
+ const has=(words)=>lower.some(n=>words.some(w=>n.includes(w)));
+ const isBreakfast=/colazione/i.test(meal);
+ const isSnack=/spuntino|merenda/i.test(meal);
+ const hasVeg=items.some(x=>/verd|ortagg/i.test(x.category||''))||has(['zucchin','carot','pomodor','insalat','broccoli','spinaci','melanz','peperon','finocch','verdura']);
+ const hasStarch=has(['pasta','riso','patat','orzo','farro','couscous','cous cous','cereali']);
+ const hasProtein=has(['pollo','tacchino','vitell','manzo','carne','pesce','tonno','merluzzo','salmone','uova','legumi','ceci','lenticchie','fagioli']);
+ const hasDairy=has(['mozzarella','ricotta','yogurt','latte','formaggio']);
+ const steps=[];
+ if(isBreakfast){
+  steps.push('Prepara gli alimenti previsti per la colazione rispettando le quantità indicate.');
+  if(has(['latte','yogurt'])) steps.push('Versa il latte o lo yogurt in una tazza o in una ciotola.');
+  if(has(['pane','fette biscottate','cereali'])) steps.push('Accompagna con il pane o i cereali previsti; tostali solo se gradito.');
+  if(has(['frutta','mela','pera','banana'])) steps.push('Lava e prepara la frutta, quindi servila insieme agli altri alimenti.');
+ }else if(isSnack){
+  steps.push('Lava e prepara la frutta o gli altri alimenti previsti.');
+  steps.push('Servi la porzione indicata nella dieta, senza aggiungere ingredienti non previsti.');
+ }else{
+  if(hasVeg) steps.push('Lava accuratamente le verdure e tagliale a pezzi della dimensione desiderata.');
+  if(hasStarch) steps.push('Cuoci la pasta, il riso o gli altri cereali in acqua seguendo i tempi riportati sulla confezione. Per le patate, lessale o cuocile al forno senza aggiungere condimenti non previsti.');
+  if(hasProtein){
+   if(has(['pesce','tonno','merluzzo','salmone'])) steps.push('Cuoci il pesce al forno, al vapore o in padella fino a completa cottura, senza aggiungere condimenti oltre a quelli consentiti.');
+   else if(has(['uova'])) steps.push('Cuoci bene le uova, scegliendo una preparazione semplice compatibile con il piano alimentare.');
+   else if(has(['legumi','ceci','lenticchie','fagioli'])) steps.push('Cuoci i legumi fino a renderli teneri; se sono già cotti, sciacquali e riscaldali.');
+   else steps.push('Cuoci completamente la carne alla piastra, in padella antiaderente o al forno, senza aggiungere ingredienti non previsti.');
+  }
+  if(hasVeg) steps.push('Cuoci le verdure al vapore o in padella, oppure servile crude se adatte alla preparazione.');
+  if(hasDairy) steps.push('Aggiungi i latticini previsti a fine preparazione oppure servili a parte, secondo il tipo di alimento.');
+  if(hasStarch&&hasVeg) steps.push('Unisci cereali e verdure; servi la fonte proteica a fianco o incorporala se la combinazione è adatta.');
+  else if(hasStarch) steps.push('Scola e servi la fonte di carboidrati insieme agli altri alimenti previsti.');
+  else if(hasVeg) steps.push('Disponi le verdure nel piatto insieme agli altri alimenti previsti.');
+  if(!hasVeg&&!hasStarch&&!hasProtein&&!hasDairy) steps.push('Prepara e servi gli alimenti secondo la tipologia, mantenendo le quantità indicate.');
+ }
+ const extras=(prefs.extras||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,3);
+ if(extras.length) steps.push('Se desideri, utilizza solo ingredienti complementari già indicati come consentiti nelle preferenze, senza alterare le quantità prescritte.');
+ const title=items.length===1?`Preparazione: ${names[0]}`:`Piatto con ${names.slice(0,3).join(' e ')}${names.length>3?' e altri alimenti':''}`;
+ return {meal,title,items:items.map(x=>({...x})),steps,extras,day};
+}
+$('#generate').onclick=()=>{if(!foods.length){alert('Inserisci prima gli alimenti nella sezione La dieta.');return;}const meals=$$('.mealCheck:checked').map(c=>c.value);if(!meals.length){alert('Seleziona almeno un pasto.');return;}const schedule=generateSchedule(meals);menu=days.map((day,d)=>({day,meals:meals.map(m=>({meal:m,recipe:recipeFor(schedule[d][m],m,day)}))}));shoppingOverrides={};save();renderMenu();const scheduled=menu.flatMap(d=>d.meals).reduce((n,m)=>n+(m.recipe?.items.length||0),0);$('#warnings').innerHTML=`<div class="notice">Bozza settimanale generata: sono state distribuite ${scheduled} porzioni-alimento rispettando le frequenze inserite. Gli alimenti esclusi dalle preferenze non sono stati inseriti. Controlla sempre che il calendario corrisponda al piano del professionista.</div>`;};
+function renderMenu(){if(!menu.length)return;$('#week').innerHTML=menu.map((d,i)=>`<article class="day"><h3>${esc(d.day)}<span class="tag">${d.meals.length} pasti</span></h3>${d.meals.map((m,j)=>`<div class="meal"><strong>${esc(m.meal)}</strong>${m.recipe?`<p>${esc(m.recipe.title)}</p><p>${m.recipe.items.map((x,k)=>{const opts=substitutions.filter(a=>a.original.toLowerCase()===x.name.toLowerCase());return `${esc(x.name)} ${Number(x.qty)} ${esc(x.unit)}${opts.length?` <button onclick="applySubstitution(${i},${j},${k})">Sostituisci</button>`:''}`;}).join(' + ')}</p>`:'<p class="small">Nessun alimento previsto per questo pasto.</p>'}</div>`).join('')}</article>`).join('');renderArchive();}
+window.applySubstitution=(d,j,k)=>{const item=menu[d]?.meals[j]?.recipe?.items[k];if(!item)return;const options=substitutions.filter(a=>a.original.toLowerCase()===item.name.toLowerCase());if(!options.length)return;let choice=0;if(options.length>1){const answer=prompt('Scegli l’alternativa:\n'+options.map((a,i)=>`${i+1}. ${a.name} – ${a.qty} ${a.unit}`).join('\n')+'\nInserisci il numero:','1');if(answer===null)return;choice=Number(answer)-1;if(!Number.isInteger(choice)||choice<0||choice>=options.length){alert('Scelta non valida.');return;}}const a=options[choice];item.name=a.name;item.qty=Number(a.qty);item.unit=a.unit;save();renderMenu();};
+function aggregateShopping(){const sums={};menu.forEach(d=>d.meals.forEach(m=>m.recipe?.items.forEach(x=>{const key=x.name.trim().toLowerCase()+'|'+x.unit.toLowerCase();if(!sums[key])sums[key]={name:x.name,unit:x.unit,total:0};sums[key].total+=Number(x.qty)||0;})));return sums;}
+function renderShopping(){const sums=aggregateShopping(),entries=Object.entries(sums);$('#shopping').innerHTML=entries.length?'<ul>'+entries.map(([key,x])=>{const value=shoppingOverrides[key]??x.total;return `<li><b>${esc(x.name)}</b><br><span class="small">Previsto: ${x.total} ${esc(x.unit)}</span><label style="display:block;margin-top:8px;font-size:12px">Da acquistare</label><input aria-label="Quantità da acquistare per ${esc(x.name)}" type="number" min="0" step="0.1" value="${Number(value)}" onchange="setShoppingQty('${encodeURIComponent(key)}',this.value)"> ${esc(x.unit)}</li>`;}).join('')+'</ul>':'<p class="small">La lista apparirà dopo aver generato il menu.</p>';}
+window.setShoppingQty=(encoded,value)=>{const key=decodeURIComponent(encoded),n=Number(value);if(!Number.isFinite(n)||n<0){alert('Inserisci una quantità valida.');renderShopping();return;}shoppingOverrides[key]=n;save();};
+function renderArchive(){const all=menu.flatMap(d=>d.meals.filter(m=>m.recipe).map(m=>m.recipe));$('#recipeArchive').innerHTML=all.length?all.map(r=>`<div class="recipe"><span class="tag">${esc(r.day)} · ${esc(r.meal)}</span><h3 style="margin-top:7px">${esc(r.title)}</h3><b>Ingredienti e quantità</b><ul>${r.items.map(x=>`<li>${esc(x.name)}: ${Number(x.qty)} ${esc(x.unit)}</li>`).join('')}</ul><b>Procedimento</b><ol>${(r.steps||['Prepara gli alimenti rispettando le quantità indicate nel piano.']).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${r.extras.length?`<p class="small">Ingredienti complementari consentiti: ${esc(r.extras.join(', '))}. Utilizzali solo se previsti dalle preferenze.</p>`:''}</div>`).join(''):'<p class="small">Nessuna ricetta disponibile.</p>';renderShopping();}
+$('#print').onclick=()=>window.print();
+function clearCustomRecipeForm(){editingRecipe=-1;$('#customRecipeName').value='';$('#customRecipeIngredients').value='';$('#customRecipeSteps').value='';$('#saveCustomRecipe').textContent='+ Salva ricetta';$('#cancelCustomRecipe').hidden=true;}
+function renderCustomRecipes(){const el=$('#customRecipeList');if(!customRecipes.length){el.innerHTML='<p class="small">Non hai ancora aggiunto ricette personali.</p>';return;}el.innerHTML=customRecipes.map((r,i)=>`<article class="recipe"><h3>${esc(r.name)}</h3><b>Ingredienti e quantità</b><ul>${r.ingredients.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><b>Procedimento</b><ol>${r.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="actions"><button class="btn secondary" onclick="editCustomRecipe(${i})">Modifica</button><button class="btn danger" onclick="deleteCustomRecipe(${i})">Elimina</button></div></article>`).join('');}
+$('#saveCustomRecipe').onclick=()=>{const name=$('#customRecipeName').value.trim(),ingredients=$('#customRecipeIngredients').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),steps=$('#customRecipeSteps').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!name){alert('Inserisci il nome della ricetta.');return;}if(!ingredients.length){alert('Inserisci almeno un ingrediente con la quantità.');return;}if(!steps.length){alert('Inserisci almeno un passaggio del procedimento.');return;}const recipe={name,ingredients,steps};if(editingRecipe>=0)customRecipes[editingRecipe]=recipe;else customRecipes.push(recipe);save();clearCustomRecipeForm();renderCustomRecipes();};
+$('#cancelCustomRecipe').onclick=clearCustomRecipeForm;
+window.editCustomRecipe=i=>{const r=customRecipes[i];if(!r)return;editingRecipe=i;$('#customRecipeName').value=r.name;$('#customRecipeIngredients').value=r.ingredients.join('\n');$('#customRecipeSteps').value=r.steps.join('\n');$('#saveCustomRecipe').textContent='Salva modifiche';$('#cancelCustomRecipe').hidden=false;$('#customRecipeName').focus();};
+window.deleteCustomRecipe=i=>{const r=customRecipes[i];if(!r||!confirm(`Eliminare la ricetta "${r.name}"?`))return;customRecipes.splice(i,1);if(editingRecipe===i)clearCustomRecipeForm();save();renderCustomRecipes();};
+
+function shoppingText(){const sums=aggregateShopping();return Object.entries(sums).map(([key,x])=>`${x.name}: ${shoppingOverrides[key]??x.total} ${x.unit}`).join('\n');}
+$('#copyShopping').onclick=async()=>{const txt=shoppingText();if(!txt){alert('Genera prima il menu.');return;}try{await navigator.clipboard.writeText(txt);alert('Lista copiata.');}catch(e){prompt('Copia la lista della spesa:',txt);}};
+$('#reset').onclick=()=>{if(!confirm('Vuoi cancellare alimenti, preferenze, menu e lista della spesa salvati su questo dispositivo?'))return;foods=[];prefs={};menu=[];substitutions=[];shoppingOverrides={};customRecipes=[];clearCustomRecipeForm();Object.values(STORE).forEach(k=>localStorage.removeItem(k));cancelFoodEdit();renderFoods();$('#week').innerHTML='';$('#warnings').innerHTML='';$('#recipeArchive').innerHTML='<p class="small">Genera prima un menu settimanale.</p>';renderShopping();alert('Dati locali cancellati.');};
+renderFoods();renderCustomRecipes();loadPrefs();if(menu.length){renderMenu();$('#warnings').innerHTML='<div class="notice">Menu precedentemente salvato. Verifica sempre che sia ancora coerente con la dieta aggiornata.</div>';}
+</script>
+</body></html>
